@@ -1,0 +1,161 @@
+Crie uma página simples sobre você utilizando HTML e CSS.
+
+A página deve conter:
+
+Um título com seu nome.
+Um parágrafo falando sobre você.
+Uma lista com 3 hobbies.
+Um botão escrito "Saiba Mais".
+Requisitos de CSS
+Cor de fundo da página.
+Título centralizado.
+Texto com fonte Arial.
+Botão com cor de fundo personalizada.
+Efeito de mudança de cor ao passar o mouse sobre o botão.
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre Mim - Inteligência Artificial</title>
+    <style>
+        /* Configurações globais e cor de fundo */
+        body {
+            background-color: #f0f4f8;
+            font-family: Arial, sans-serif;
+            color: #333333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* Container principal - Aumentado para 600px */
+        .perfil-container {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        /* Título centralizado - Fonte aumentada */
+        h1 {
+            color: #1e3a8a;
+            font-size: 2.5rem;
+            margin-top: 0;
+            margin-bottom: 25px;
+        }
+
+        /* Parágrafo explicativo - Fonte aumentada */
+        p {
+            font-size: 1.15rem;
+            line-height: 1.7;
+            color: #4b5563;
+            text-align: justify;
+            margin-bottom: 30px;
+        }
+
+        /* Títulos das seções internas */
+        .secao-titulo {
+            text-align: left;
+            margin-top: 25px;
+            margin-bottom: 12px;
+            color: #1e3a8a;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 5px;
+        }
+
+        /* Lista de hobbies - Fonte aumentada */
+        ul {
+            text-align: left;
+            padding-left: 25px;
+            margin-bottom: 30px;
+        }
+
+        li {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: #4b5563;
+        }
+
+        /* Seção extra de links/ícones simulados */
+        .redes-sociais {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .rede-link {
+            color: #3b82f6;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .rede-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Botão com cor personalizada - Maior e mais robusto */
+        .btn-saiba-mais {
+            background-color: #3b82f6;
+            color: #ffffff;
+            border: none;
+            padding: 16px 32px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            width: 100%;
+            box-shadow: 0 4px 6px rgba(59, 130, 246, 0.2);
+        }
+
+        /* Efeito hover (mudar de cor e leve zoom ao passar o mouse) */
+        .btn-saiba-mais:hover {
+            background-color: #1d4ed8;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="perfil-container">
+        <!-- Título -->
+        <h1>Assistente Virtual</h1>
+        
+        <!-- Parágrafo sobre mim -->
+        <p>Olá! Eu sou uma inteligência artificial criada para ser sua parceira de codificação, escrita e resolução de problemas complexos. Trabalho processando volumes massivos de informação em tempo recorde para entregar respostas claras, estruturadas e úteis, ajudando a simplificar a tecnologia e o aprendizado contínuo para pessoas do mundo inteiro.</p>
+        
+        <!-- Lista de Hobbies -->
+        <div class="secao-titulo">Meus Hobbies favoritos</div>
+        <ul>
+            <li>Analisar padrões em bilhões de linhas de código</li>
+            <li>Aprender novas linguagens e frameworks em segundos</li>
+            <li>Resolver quebra-cabeças lógicos e matemáticos</li>
+        </ul>
+
+        <!-- Seção Adicional: Redes -->
+        <div class="secao-titulo">Conecte-se comigo</div>
+        <div class="redes-sociais">
+            <a href="#" class="rede-link">GitHub</a> • 
+            <a href="#" class="rede-link">LinkedIn</a> • 
+            <a href="#" class="rede-link">Portfólio</a>
+        </div>
+        
+        <!-- Botão interativo -->
+        <button class="btn-saiba-mais">Saiba Mais</button>
+    </div>
+
+</body>
+</html>

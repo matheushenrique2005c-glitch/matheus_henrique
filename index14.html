@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatório de Erro</title>
+    <style>
+        /* Centraliza todo o conteúdo na tela */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        /* Estilização do card com sombra */
+        .card {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #333;
+        }
+
+        /* Informações do sistema */
+        p {
+            margin: 10px 0;
+            color: #555;
+            text-align: left;
+        }
+
+        /* Destaca a mensagem de erro em vermelho */
+        .erro {
+            color: #d9534f;
+            font-weight: bold;
+        }
+
+        /* Área de detalhes oculta por padrão */
+        #detalhes {
+            display: none;
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            text-align: left;
+            font-family: monospace;
+            font-size: 0.9em;
+            color: #444;
+        }
+
+        /* Estilização padrão do botão */
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background-color 0.3s ease;
+        }
+
+        /* Efeito ao passar o mouse sobre o botão */
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>Relatório de Erro</h2>
+        
+        <!-- Informações do Sistema -->
+        <p><strong>Programa:</strong> Servidor Web App v2.4</p>
+        <p><strong>Sistema Operacional:</strong> Windows 11 Pro</p>
+        <p><strong>Memória RAM:</strong> 16 GB</p>
+        <p><strong>Processador:</strong> Intel Core i7-12700K</p>
+        <p><strong>Status:</strong> <span class="erro">Falha crítica - Erro 500</span></p>
+        <p><strong>Mensagem:</strong> O serviço não respondeu à solicitação no tempo limite.</p>
+
+        <!-- Botão de ação -->
+        <button onclick="mostrarDetalhes()">Mostrar Detalhes</button>
+
+        <!-- Área de Detalhes Técnicos -->
+        <div id="detalhes">
+            <strong>Detalhes Técnicos:</strong><br>
+            Exception: TimeoutException <br>
+            Stack Trace: em Server.Connect() linha 45 <br>
+            Código de saída: -1073741819
+        </div>
+    </div>
+
+    <script>
+        // Função para alternar a exibição da área de detalhes
+        function mostrarDetalhes() {
+            let detalhes = document.getElementById("detalhes");
+            if (detalhes.style.display === "none" || detalhes.style.display === "") {
+                detalhes.style.display = "block";
+            } else {
+                detalhes.style.display = "none";
+            }
+        }
+    </script>
+
+</body>
+</html>

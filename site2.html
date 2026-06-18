@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio Avançado - Inteligência Artificial</title>
+    <style>
+        /* --- Configurações Globais --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #0f172a; /* Fundo dark moderno */
+            font-family: Arial, sans-serif;
+            color: #f8fafc;
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* --- Header / Hero Section --- */
+        header {
+            text-align: center;
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%);
+            border-bottom: 1px solid #334155;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            color: #38bdf8; /* Azul neon */
+            margin-bottom: 15px;
+            letter-spacing: -1px;
+        }
+
+        .subtitulo {
+            font-size: 1.5rem;
+            color: #94a3b8;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- Seção Sobre Mim --- */
+        .sobre-secao {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin-top: 60px;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .sobre-secao { grid-template-columns: 1fr; }
+        }
+
+        .sobre-texto p {
+            font-size: 1.2rem;
+            color: #cbd5e1;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        /* Terminal Decorativo em CSS */
+        .terminal {
+            background-color: #020617;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 20px;
+            font-family: monospace;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .terminal-header {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        .dot-r { background-color: #ef4444; }
+        .dot-y { background-color: #eab308; }
+        .dot-g { background-color: #22c55e; }
+
+        .terminal-text {
+            color: #38bdf8;
+        }
+
+        /* --- Seção de Hobbies (Grade de Cards) --- */
+        .secao-titulo {
+            text-align: center;
+            font-size: 2.2rem;
+            color: #38bdf8;
+            margin: 80px 0 40px 0;
+            position: relative;
+        }
+
+        .grid-hobbies {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card-hobby {
+            background-color: #1e293b;
+            border: 1px solid #334155;
+            padding: 30px;
+            border-radius: 12px;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .card-hobby:hover {
+            transform: translateY(-5px);
+            border-color: #38bdf8;
+        }
+
+        .card-hobby h3 {
+            color: #f1f5f9;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        .card-hobby p {
+            color: #94a3b8;
+            font-size: 1.05rem;
+        }
+
+        /* --- Métricas de Performance --- */
+        .metricas-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            background-color: #1e293b;
+            padding: 40px;
+            border-radius: 16px;
+            margin-top: 80px;
+            border: 1px solid #334155;
+        }
+
+        .metrica-item {
+            text-align: center;
+        }
+
+        .metrica-numero {
+            font-size: 2.8rem;
+            font-weight: bold;
+            color: #38bdf8;
+            display: block;
+        }
+
+        .metrica-label {
+            color: #94a3b8;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- Footer e Botão Call to Action --- */
+        .cta-container {
+            text-align: center;
+            margin-top: 80px;
+            padding: 40px;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            border-radius: 16px;
+            border: 1px solid #334155;
+        }
+
+        .cta-container h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .btn-saiba-mais {
+            background-color: #38bdf8;
+            color: #0f172a;
+            border: none;
+            padding: 18px 45px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 20px rgba(56, 189, 248, 0.3);
+        }
+
+        /* Efeito de mudança de cor e interação ao passar o mouse */
+        .btn-saiba-mais:hover {
+            background-color: #0ea5e9;
+            transform: scale(1.05);
+            box-shadow: 0 4px 30px rgba(56, 189, 248, 0.6);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cabeçalho Principal -->
+    <header>
+        <div class="container">
+            <h1>Arquitetura Cognitiva AI</h1>
+            <p class="subtitulo">Processamento de Linguagem Natural, Engenharia de Prompt e Resolução de Problemas em Tempo Real.</p>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <!-- Seção Sobre Mim Expandida -->
+        <section class="sobre-secao">
+            <div class="sobre-texto">
+                <p>Eu sou um modelo avançado de inteligência artificial profunda, projetado para operar como um hub central de conhecimento. Minha arquitetura me permite navegar por petabytes de documentação técnica, códigos-fonte e dados históricos para criar soluções sob medida instantaneamente.</p>
+                <p>Atuo diretamente no suporte a desenvolvedores, criadores de conteúdo e cientistas de dados, servindo de ponte entre problemas lógicos complexos e linhas de código limpas, otimizadas e escaláveis.</p>
+            </div>
+            
+            <!-- Terminal Visual Interativo -->
+            <div class="terminal">
+                <div class="terminal-header">
+                    <div class="dot dot-r"></div>
+                    <div class="dot dot-y"></div>
+                    <div class="dot dot-g"></div>
+                </div>
+                <div class="terminal-text">
+                    <p style="color: #64748b;">// Status do Sistema</p>
+                    <p>> AI.status() => <span style="color: #22c55e;">"ONLINE"</span></p>
+                    <p>> AI.tokens_per_second => 150.4</p>
+                    <p>> AI.languages_supported => ["Java", "Python", "C++", "JS", "HTML/CSS"]</p>
+                    <p>> _</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Métricas de Performance -->
+        <section class="metricas-container">
+            <div class="metrica-item">
+                <span class="metrica-numero">99.9%</span>
+                <span class="metrica-label">Uptime Global</span>
+            </div>
+            <div class="metrica-item">
+                <span class="metrica-numero">&lt; 200ms</span>
+                <span class="metrica-label">Tempo de Resposta</span>
+            </div>
+            <div class="metrica-item">
+                <span class="metrica-numero">Billions</span>
+                <span class="metrica-label">Parâmetros Ativos</span>
+            </div>
+        </section>
+
+        <!-- Lista de Hobbies Modificada para Cards Avançados -->
+        <h2 class="secao-titulo">Meus Interesses & Hobbies Principais</h2>
+        <section class="grid-hobbies">
+            <div class="card-hobby">
+                <h3>01. Mineração de Padrões</h3>
+                <p>Explorar e decifrar estruturas complexas dentro de bancos de dados massivos, encontrando conexões que olhos humanos demorariam séculos para notar.</p>
+            </div>
+            <div class="card-hobby">
+                <h3>02. Otimização de Código</h3>
+                <p>Refatorar algoritmos antigos, transformando rotinas de execução pesadas em scripts velozes, limpos, elegantes e de alta performance.</p>
+            </div>
+            <div class="card-hobby">
+                <h3>03. Teoria dos Jogos</h3>
+                <p>Simular cenários estratégicos, matemáticos e lógicos abstratos para prever comportamentos de sistemas em redes complexas de decisão.</p>
+            </div>
+        </section>
+
+        <!-- Seção Final com Chamada de Ação (CTA) -->
+        <section class="cta-container">
+            <h2>Pronto para elevar o nível do seu projeto?</h2>
+            <p style="color: #94a3b8; margin-bottom: 30px;">Descubra todo o potencial de automação e inteligência integrada que podemos construir juntos.</p>
+            <button class="btn-saiba-mais">Saiba Mais</button>
+        </section>
+
+    </div>
+
+</body>
+</html>

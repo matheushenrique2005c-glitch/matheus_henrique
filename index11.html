@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Cadastro e Dashboard Acadêmico</title>
+    <style>
+        /* --- ESTILOS GERAIS --- */
+        :root {
+            --primary-color: #4f46e5;
+            --primary-hover: #4338ca;
+            --bg-color: #f3f4f6;
+            --card-bg: #ffffff;
+            --text-color: #1f2937;
+            --text-muted: #6b7280;
+            --border-color: #e5e7eb;
+            --success-color: #10b981;
+            --danger-color: #ef4444;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* --- TELAS (OCULTAR/EXIBIR) --- */
+        .tela {
+            display: none;
+            width: 100%;
+            max-width: 450px;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .tela.ativa {
+            display: block;
+        }
+
+        /* --- COMPONENTES DO FORMULÁRIO --- */
+        h2 {
+            margin-bottom: 8px;
+            font-size: 24px;
+            text-align: center;
+        }
+
+        .subtitulo {
+            color: var(--text-muted);
+            font-size: 14px;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .campo-grupo {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        /* Barra de Cota */
+        .cota-box {
+            background-color: #eeebff;
+            border: 1px solid #c7d2fe;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 20px;
+        }
+
+        .cota-texto {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        .barra-progresso-fundo {
+            background-color: #e0e7ff;
+            border-radius: 4px;
+            height: 8px;
+            overflow: hidden;
+        }
+
+        .barra-progresso-preenchimento {
+            background-color: var(--primary-color);
+            height: 100%;
+            width: 28%;
+            transition: width 0.5s ease;
+        }
+
+        /* Checkbox Termos */
+        .termos-grupo {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            font-size: 13px;
+            margin-bottom: 20px;
+            color: var(--text-muted);
+        }
+
+        .termos-grupo input {
+            margin-top: 3px;
+        }
+
+        /* Botões */
+        .btn-principal {
+            width: 100%;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-principal:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .rodape-texto {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* Requisitos de Senha */
+        .requisitos-senha {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 6px;
+            list-style: none;
+        }
+        .requisitos-senha li.valido {
+            color: var(--success-color);
+        }
+
+        /* --- ESTILOS DO DASHBOARD (PAINEL INTERNO) --- */
+        .dashboard-container {
+            max-width: 900px; /* Painel é mais largo */
+        }
+
+        .topo-dashboard {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .btn-sair {
+            background-color: transparent;
+            border: 1px solid var(--danger-color);
+            color: var(--danger-color);
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn-sair:hover {
+            background-color: var(--danger-color);
+            color: white;
+        }
+
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .card-metrica {
+            background: var(--bg-color);
+            padding: 16px;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .card-metrica p {
+            font-size: 12px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .card-metrica h3 {
+            font-size: 24px;
+            margin-top: 4px;
+        }
+
+        .secao-conteudo {
+            background: #f9fafb;
+            padding: 16px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .secao-conteudo h4 {
+            margin-bottom: 10px;
+        }
+
+        /* Notificação Flutuante */
+        .notificacao {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--success-color);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 6px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            display: none;
+            animation: subir 0.3s ease;
+        }
+
+        @keyframes subir {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. TELA DE CADASTRO -->
+    <div id="tela-cadastro" class="tela ativa">
+        <h2>Criar Nova Conta</h2>
+        <p class="subtitulo">Preencha os dados abaixo para acessar a plataforma.</p>
+
+        <div class="cota-box">
+            <div class="cota-texto">
+                <span>Vagas restantes nesta hora:</span>
+                <strong id="contador-vagas">14 / 50</strong>
+            </div>
+            <div class="barra-progresso-fundo">
+                <div id="barra-vagas" class="barra-progresso-preenchimento" style="width: 28%;"></div>
+            </div>
+        </div>
+
+        <form id="form-cadastro">
+            <div class="campo-grupo">
+                <label for="cad-nome">Nome Completo</label>
+                <input type="text" id="cad-nome" required placeholder="Seu nome aqui">
+            </div>
+
+            <div class="campo-grupo">
+                <label for="cad-email">E-mail (Apenas @gmail.com)</label>
+                <input type="email" id="cad-email" required placeholder="usuario@gmail.com">
+            </div>
+
+            <div class="campo-grupo">
+                <label for="cad-senha">Senha</label>
+                <input type="password" id="cad-senha" required placeholder="No mínimo 8 caracteres">
+                <ul class="requisitos-senha">
+                    <li id="req-tamanho">✖ Mínimo de 8 caracteres</li>
+                </ul>
+            </div>
+
+            <div class="termos-grupo">
+                <input type="checkbox" id="cad-termos" required>
+                <label for="cad-termos">Eu aceito os <a href="#">Termos de Serviço</a> e a <a href="#">Política de Privacidade</a>.</label>
+            </div>
+
+            <button type="submit" class="btn-principal">Finalizar Cadastro</button>
+        </form>
+
+        <p class="rodape-texto">Já tem uma conta? <a href="#" onclick="alternarTela('tela-login')">Faça login</a></p>
+    </div>
+
+    <!-- 2. TELA DE LOGIN -->
+    <div id="tela-login" class="tela">
+        <h2>Acessar Conta</h2>
+        <p class="subtitulo">Insira suas credenciais para entrar no portal.</p>
+
+        <form id="form-login">
+            <div class="campo-grupo">
+                <label for="login-email">E-mail institucional</label>
+                <input type="email" id="login-email" required placeholder="usuario@gmail.com">
+            </div>
+
+            <div class="campo-grupo">
+                <label for="login-senha">Senha</label>
+                <input type="password" id="login-senha" required placeholder="Sua senha secreta">
+            </div>
+
+            <button type="submit" class="btn-principal">Entrar no Sistema</button>
+        </form>
+
+        <p class="rodape-texto">Não tem cadastro? <a href="#" onclick="alternarTela('tela-cadastro')">Crie uma conta</a></p>
+    </div>
+
+    <!-- 3. TELA DO PAINEL (DASHBOARD) -->
+    <div id="tela-dashboard" class="tela dashboard-container">
+        <div class="topo-dashboard">
+            <div>

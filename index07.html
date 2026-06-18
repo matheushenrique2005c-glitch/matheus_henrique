@@ -1,0 +1,168 @@
+CONTINUAÇÃO HTML + CSS + JS
+
+Exercício 1 – Olá Mundo
+Objetivo:
+
+Exibir uma mensagem na tela.
+
+Requisitos:
+Criar um botão.
+Ao clicar, mostrar um alerta com:<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício 1 - Olá Mundo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f2f5;
+        }
+        button {
+            padding: 12px 24px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Requisito: Criar um botão -->
+    <button onclick="mostrarAlerta()">Clique Aqui</button>
+
+    <script>
+        // Requisito: Ao clicar, mostrar um alerta
+        function mostrarAlerta() {
+            alert("Olá, Mundo!");
+        }
+    </script>
+
+</body>
+</html>
+
+
+Exercício 2 – Trocar Texto
+Objetivo:
+
+Alterar um elemento HTML.
+
+Requisitos:
+Criar um título <h1>.
+Criar um botão.
+Ao clicar, mudar o texto do título.
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercício 2 - Trocar Texto</title>
+</head>
+<body>
+
+    <!-- Requisito 1: Criar um título h1 -->
+    <h1 id="meuTitulo">Texto Inicial</h1>
+
+    <!-- Requisito 2: Criar um botão -->
+    <button onclick="alterarTexto()">Clique para Mudar</button>
+
+    <script>
+        // Requisito 3: Ao clicar, mudar o texto do título
+        function alterarTexto() {
+            document.getElementById("meuTitulo").innerText = "Texto Alterado com Sucesso!";
+        }
+    </script>
+
+</body>
+</html>
+
+
+Exercício 3 – Mudar Cor
+Objetivo:
+
+Manipular estilos.
+
+Requisitos:
+Criar um botão.
+Ao clicar, mudar a cor de fundo da página.
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercício 3 - Mudar Cor</title>
+</head>
+<body>
+
+    <!-- Requisito 1: Criar um botão -->
+    <button onclick="mudarCorFundo()">Mudar Cor de Fundo</button>
+
+    <script>
+        // Requisito 2: Ao clicar, mudar a cor de fundo da página
+        function mudarCorFundo() {
+            document.body.style.backgroundColor = "lightblue";
+        }
+    </script>
+
+</body>
+</html>
+
+
+Exercício 4 – Somar Dois Números
+Objetivo:
+
+Trabalhar com inputs.
+
+Requisitos:
+
+Dois campos numéricos.
+Botão "Somar".
+Mostrar o resultado.f f
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercício 4 - Somar Dois Números</title>
+</head>
+<body>
+
+    <!-- Requisito 1: Dois campos numéricos -->
+    <input type="number" id="num1" placeholder="Digite o primeiro número">
+    <input type="number" id="num2" placeholder="Digite o segundo número">
+
+    <!-- Requisito 2: Botão Somar -->
+    <button onclick="calcularSoma()">Somar</button>
+
+    <!-- Requisito 3: Mostrar o resultado -->
+    <p>Resultado: <span id="resultado">0</span></p>
+
+    <script>
+        function calcularSoma() {
+            // Captura os valores dos inputs
+            let valor1 = document.getElementById("num1").value;
+            let valor2 = document.getElementById("num2").value;
+
+            // Converte os textos para números decimais ou inteiros
+            let n1 = Number(valor1);
+            let n2 = Number(valor2);
+
+            // Realiza a soma
+            let soma = n1 + n2;
+
+            // Exibe o resultado na tela
+            document.getElementById("resultado").innerText = soma;
+        }
+    </script>
+
+</body>
+</html>

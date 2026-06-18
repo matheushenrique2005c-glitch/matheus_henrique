@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Completa</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            text-align: center;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: blueviolet;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        header {
+            background-color: aquamarine;
+            padding: 15px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+        .container {
+            background-color: white;
+            max-width: 400px;
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        h1 {
+            margin-bottom: 20px;
+            color: blueviolet;
+        }
+        input {
+            width: 100%;
+            margin: 10px 0;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+            transition: 0.3s;
+        }
+        input:focus {
+            border-color: blueviolet;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: brown;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.2s;
+        }
+        button:hover {
+            background-color: #7a1d1d;
+            transform: translateY(-1px);
+        }
+        #resultado {
+            margin-top: 25px;
+            font-size: 22px;
+            font-weight: bold;
+            min-height: 30px;
+            color: blueviolet;
+            border-top: 2px dashed #f0f0f0;
+            padding-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>TESTE</header>
+
+    <div class="container">
+        <h1>Calculadora</h1>
+        <input type="number" id="n1" placeholder="Número 1">
+        <input type="number" id="n2" placeholder="Número 2">
+        <button onclick="somar()">Somar</button>
+        <div id="resultado">Resultado: </div>
+    </div>
+
+    <script>
+        function somar() {
+            let n1 = Number(document.getElementById("n1").value);
+            let n2 = Number(document.getElementById("n2").value);
+            let soma = n1 + n2;
+
+            document.getElementById("resultado").innerHTML = "Resultado: " + soma;
+        }
+    </script>
+
+</body>
+</html>
